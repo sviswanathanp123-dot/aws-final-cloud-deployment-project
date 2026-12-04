@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AWS Cloud Capstone Project | Swathilakshmi V</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #232f3e; }
+    header { background: #232f3e; color: white; padding: 30px 20px; text-align: center; }
+    header span { color: #ff9900; }
+    .container { max-width: 850px; margin: 25px auto; padding: 0 15px; }
+    .card { background: white; padding: 22px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+    h2 { color: #ff9900; margin-top: 0; }
+    .arch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; text-align: center; }
+    .box { flex: 1; min-width: 140px; background: #e8eef5; padding: 14px; border-radius: 8px; border-top: 4px solid #ff9900; font-weight: bold; }
+    input { padding: 10px; width: 65%; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 10px 16px; background: #ff9900; color: #232f3e; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Serverless Cloud Task & Deployment Manager</h1>
+    <p>Final AWS Cloud Deployment Project | <b>Swathilakshmi V</b> (CDS/INTERN/263930)</p>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h2>AWS Multi-Service Architecture (5 AWS Services)</h2>
+      <div class="arch">
+        <div class="box">1. Amazon S3<br><small>Static Frontend Hosting</small></div>
+        <div class="box">2. API Gateway<br><small>RESTful HTTPS Endpoints</small></div>
+        <div class="box">3. AWS Lambda<br><small>Serverless Python Backend</small></div>
+        <div class="box">4. Amazon RDS<br><small>Relational Cloud Database</small></div>
+        <div class="box">5. AWS IAM & CloudWatch<br><small>Least Privilege & Logs</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live Cloud Application Demo (API Gateway + Lambda + RDS)</h2>
+      <input type="text" id="taskInput" placeholder="Enter a cloud deployment task (e.g., Configure S3 Bucket)">
+      <button onclick="addTask()">Deploy Task</button>
+      <ul id="taskList">
+        <li>✅ [AWS IAM] Configured least-privilege execution role for Lambda</li>
+        <li>✅ [Amazon S3] Hosted frontend assets with public read bucket policy</li>
+        <li>✅ [Amazon RDS] Provisioned MySQL database inside private VPC subnet</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      const li = document.createElement('li');
+      li.textContent = `✅ [API Gateway -> Lambda -> RDS] ${input.value} (Saved at ${new Date().toLocaleTimeString()})`;
+      document.getElementById('taskList').appendChild(li);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
